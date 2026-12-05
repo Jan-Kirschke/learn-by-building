@@ -1,0 +1,38 @@
+{
+  "name": "learn-by-building",
+  "version": "0.2.0",
+  "description": "Socratic learning mode for AI coding agents. Teaches concepts and guides step by step instead of writing your code for you.",
+  "keywords": [
+    "pi-package",
+    "agent-skills",
+    "skills",
+    "claude-code",
+    "codex",
+    "cursor",
+    "coding-tutor",
+    "socratic",
+    "learn-to-code"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "Jan Kirschke",
+    "url": "https://github.com/Jan-Kirschke"
+  },
+  "homepage": "https://github.com/Jan-Kirschke/learn-by-building",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Jan-Kirschke/learn-by-building.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Jan-Kirschke/learn-by-building/issues"
+  },
+  "files": [
+    "AGENTS.md",
+    "skills/",
+    "LICENSE",
+    "README.md"
+  ],
+  "pi": {
+    "skills": ["./skills"]
+  }
+}
