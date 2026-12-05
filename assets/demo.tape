@@ -14,19 +14,19 @@ Set Theme { "name": "GitHub Dark", "black": "#484f58", "red": "#ff7b72", "green"
 
 Hide
 Set TypingSpeed 0ms
-Type 'clear && bash -c "printf \"\033[1;36mpi\033[0m \033[2m· learn-by-building (guided) · read-only\033[0m\n\n\"; printf \"\033[1;37m> \033[0m\"; read -r _; sleep 0.3; printf \"\n\033[1;32mMentor:\033[0m Not writing the patch—let\047s nail the root cause in 2 minutes.\nTwo workers read \033[36mqueue_count\033[0m before either increments it.\nLook at lines 42–48: \033[1mwhat can happen between the \140if\140 check and the write?\033[0m\n\n\"; printf \"\033[1;37m> \033[0m\"; read -r _; sleep 0.3; printf \"\n\033[1;32mMentor:\033[0m Exactly. What primitive in Python\047s \033[36mthreading\033[0m module\nturns that check-and-write into a single atomic block?\n\"; sleep 4"'
+Type 'clear && bash -c "printf \"\033[1;36mpi\033[0m \033[2m· learn-by-building (guided) · read-only\033[0m\n\n\"; printf \"\033[1;37m> \033[0m\"; read -r _; sleep 0.3; printf \"\n\033[1;32mMentor:\033[0m Not scaffolding 4 files yet—let\047s get the contract right first.\nRight after connecting, how does the host LLM actually discover what\ntools your server offers?\n\n\"; printf \"\033[1;37m> \033[0m\"; read -r _; sleep 0.3; printf \"\n\033[1;32mMentor:\033[0m Spot on (\033[36mtools/list\033[0m). In that schema, which single field\ndecides \033[1mwhen\033[0m the model chooses your tool over another?\n\"; sleep 4"'
 Enter
 Sleep 300ms
 Set TypingSpeed 40ms
 Show
 
 Sleep 500ms
-Type "/skill:learn-by-building Just fix the race condition in worker.py for me."
+Type "/skill:learn-by-building Build an MCP server for my local notes."
 Sleep 350ms
 Enter
 
 Sleep 2.5s
-Type "Both workers could see 0 and write at the same time?"
+Type "It asks the server for a list of tools and their schemas?"
 Sleep 350ms
 Enter
 

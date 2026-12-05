@@ -59,16 +59,16 @@ Step-by-step instructions for every agent—plus how to lock down write/shell pe
 ## See It in Action
 
 <p align="center">
-  <img src="assets/demo.gif" width="880" alt="Terminal demo of learn-by-building coaching through a race condition in worker.py">
+  <img src="assets/demo.gif" width="880" alt="Terminal demo of learn-by-building coaching through designing an MCP server for local notes">
 </p>
 
 <details>
 <summary><strong>Read the full transcript</strong></summary>
 
-> **You:** Just fix the race condition in `worker.py` for me.
-> **Mentor:** Not writing the patch—let's nail the root cause in 2 minutes. Two workers read `queue_count` before either increments it. Look at lines 42–48: what can happen between the `if` check and the write?
-> **You:** Both could see `0` and write at the same time?
-> **Mentor:** Exactly. What primitive in Python's `threading` module turns that check-and-write into a single atomic block?
+> **You:** `/skill:learn-by-building Build an MCP server for my local notes.`
+> **Mentor:** Not scaffolding 4 files yet—let's get the contract right first. Right after connecting, how does the host LLM actually discover what tools your server offers?
+> **You:** It asks the server for a list of tools and their schemas?
+> **Mentor:** Spot on (`tools/list`). In that schema, which single field decides *when* the model chooses your tool over another?
 
 </details>
 
