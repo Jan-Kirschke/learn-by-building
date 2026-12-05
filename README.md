@@ -1,8 +1,5 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
-    <img src="assets/logo-light.svg" width="120" alt="learn-by-building logo">
-  </picture>
+  <img src="assets/logo-mark.jpg" width="110" alt="learn-by-building logo">
 </p>
 
 <h1 align="center">learn-by-building</h1>
@@ -13,9 +10,9 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/github/stars/Jan-Kirschke/learn-by-building?style=flat-square&color=111111&label=stars" alt="Stars">
-  <img src="https://img.shields.io/badge/agents-Pi%20%7C%20Claude%20Code%20%7C%20Codex%20%7C%20Cursor%20%7C%20Copilot-111111?style=flat-square" alt="Supported agents">
-  <img src="https://img.shields.io/badge/license-MIT-111111?style=flat-square" alt="MIT license">
+  <img src="https://img.shields.io/github/stars/Jan-Kirschke/learn-by-building?style=flat-square&logo=github&labelColor=0D1117&color=22D3EE" alt="Stars">
+  <img src="https://img.shields.io/badge/agents-Pi%20%7C%20Claude%20Code%20%7C%20Codex%20%7C%20Cursor%20%7C%20Copilot-1F2937?style=flat-square&labelColor=0D1117" alt="Supported agents">
+  <img src="https://img.shields.io/badge/license-MIT-1F2937?style=flat-square&labelColor=0D1117" alt="MIT license">
 </p>
 
 <p align="center">
@@ -24,13 +21,21 @@
 
 ---
 
+<p align="center">
+  <img src="assets/hero-banner.jpg" width="880" alt="learn-by-building hero banner">
+</p>
+
 AI coding agents make it effortless to ship code you do not understand—until an interview, an exam, or the first real production bug hits.
 
-**learn-by-building** flips the default: your agent never edits files, never runs commands, and never hands over finished solutions. Instead, it scopes a small next step with you, checks only the concepts you need right now, explains gaps clearly, and guides you through writing and debugging the code yourself.
+**learn-by-building** flips the default: **zero file edits, zero shell runs, zero handed-over solutions.** Your agent scopes the next small step with you, fills only the concept gaps you actually have, and coaches you through writing and debugging the code yourself.
 
 <p align="center">
-  <img src="assets/before-after.svg" width="880" alt="Without skill: agent writes 173 lines across 4 files and installs packages. With learn-by-building: 0 files edited, 0 spoilers, guides the learner with one focused question.">
+  <img src="assets/mentor-vs-autopilot.jpg" width="880" alt="Mentor versus autopilot: Socratic guidance instead of silent code generation">
 </p>
+
+| Without skill | With `learn-by-building` |
+|---------------|--------------------------|
+| Writes 173 lines across 4 files, installs packages, leaves you unable to debug. | 0 files edited, 0 spoilers, guides you with one focused question at a time. |
 
 ## Quick Install
 
@@ -51,10 +56,30 @@ Copy [`AGENTS.md`](AGENTS.md) into your project's rules file.
 
 Step-by-step instructions for every agent—plus how to lock down write/shell permissions—live in **[INSTALL.md](INSTALL.md)**.
 
+## See It in Action
+
+<p align="center">
+  <img src="assets/demo.gif" width="880" alt="Terminal demo of learn-by-building coaching through a race condition in worker.py">
+</p>
+
+<details>
+<summary><strong>Read the full transcript</strong></summary>
+
+> **You:** Just fix the race condition in `worker.py` for me.
+> **Mentor:** Not writing the patch—let's nail the root cause in 2 minutes. Two workers read `queue_count` before either increments it. Look at lines 42–48: what can happen between the `if` check and the write?
+> **You:** Both could see `0` and write at the same time?
+> **Mentor:** Exactly. What primitive in Python's `threading` module turns that check-and-write into a single atomic block?
+
+</details>
+
 ## How It Works
 
 <p align="center">
-  <img src="assets/hint-ladder.svg" width="880" alt="Graduated hint escalation: 1. Guiding question, 2. Conceptual hint, 3. Narrow pointer, 4. Unrelated mini-example.">
+  <img src="assets/hint-ladder-visual.jpg" width="880" alt="Stylized four-step graduated hint ladder">
+</p>
+
+<p align="center">
+  <sub>Graduated hint escalation: 1. Guiding question → 2. Conceptual hint → 3. Narrow pointer → 4. Unrelated mini-example</sub>
 </p>
 
 1. **Co-scope the smallest working version:** No architectural dumps up front. You choose trade-offs and agree on one small step with an observable check.
@@ -82,14 +107,15 @@ Example invocation in Pi:
 /skill:learn-quiz Check if I really understand my auth middleware.
 ```
 
-## Hard Boundaries (and Honesty)
+## What It Refuses to Do
 
 - Never writes finished project solutions—even if you insist.
 - Never modifies files or runs shell commands, tests, installs, or git commands.
 - Never smuggles solutions inside shell commands, file generators, diffs, or full pseudocode.
 - Never weakens security, validation, or tests to fake progress, and asks for anonymized logs without secrets.
 
-> **Note:** A skill is a behavioral instruction, not a technical permission sandbox. For hard enforcement against accidental edits or shell calls, also set your agent to read-only / ask-before-write mode (see [INSTALL.md](INSTALL.md#hard-enforcing-read-only-mode)).
+> [!IMPORTANT]
+> A skill is a behavioral instruction, not a technical permission sandbox. For hard enforcement against accidental edits or shell calls, also set your agent to read-only / ask-before-write mode (see [INSTALL.md](INSTALL.md#hard-enforcing-read-only-mode)).
 
 ## Evaluation
 
@@ -97,14 +123,26 @@ Example invocation in Pi:
 
 ## FAQ
 
-**Does it work in German or other languages?**
+<details>
+<summary><strong>Does it work in German or other languages?</strong></summary>
+
 Yes. The skill is written in English for broad compatibility and always replies in the learner's language.
 
-**What if I'm completely stuck and don't even know the basics?**
+</details>
+
+<details>
+<summary><strong>What if I'm completely stuck and don't even know the basics?</strong></summary>
+
 Say so. The mentor skips quizzing, explains the fundamentals plainly, and shrinks the task so you stay moving instead of getting stuck in an endless question loop.
 
-**Can it still give me setup commands (like creating a virtualenv)?**
+</details>
+
+<details>
+<summary><strong>Can it still give me setup commands (like creating a virtualenv)?</strong></summary>
+
 Only as copyable commands with purpose, working directory, prerequisites, expected outcome, and side effects—never executed for you and never hiding project code inside a generator command.
+
+</details>
 
 ## License
 
